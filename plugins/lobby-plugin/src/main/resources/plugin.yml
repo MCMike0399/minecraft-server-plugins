@@ -1,0 +1,27 @@
+name: LobbyPlugin
+version: ${project.version}
+main: com.example.lobby.LobbyPlugin
+api-version: '1.20'
+description: Lobby plugin with inventory-based game mode selection GUI
+author: MinecraftProject
+
+commands:
+  lobby:
+    description: Return to the lobby
+    usage: /lobby
+    aliases: [hub, spawn]
+    permission: lobby.use
+
+permissions:
+  lobby.use:
+    description: Allows use of /lobby command
+    default: true
+  lobby.admin:
+    description: Allows building and breaking in the lobby world
+    default: op
+  lobby.*:
+    description: All Lobby permissions
+    default: op
+    children:
+      lobby.use: true
+      lobby.admin: true

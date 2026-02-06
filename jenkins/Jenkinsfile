@@ -1,0 +1,82 @@
+pipeline {
+    agent any
+    
+    tools {
+        maven 'Maven-3.9'
+        jdk 'JDK-17'
+    }
+    
+    environment {
+        PLUGIN_NAME = 'my-custom-plugin'
+        MINECRAFT_SERVER_PLUGINS = '/var/jenkins_home/minecraft-plugins'
+    }
+    
+    stages {
+        stage('Checkout') {
+            steps {
+                checkout scm
+            }
+        }
+        
+        stage('Build') {
+            steps {
+                dir('plugins/my-custom-plugin') {
+                    sh 'mvn clean compile'
+                }
+            }
+        }
+        
+        stage('Test') {
+            steps {
+                dir('plugins/my-custom-plugin') {
+                    sh 'mvn test'
+                }
+            }
+            post {
+                always {
+                    junit allowEmptyResults: true, testResults: '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+        
+        stage('Package') {
+            steps {
+                dir('plugins/my-custom-plugin') {
+                    sh 'mvn package -DskipTests'
+                }
+            }
+        }
+        
+        stage('Archive Artifacts') {
+            steps {
+                archiveArtifacts artifacts: 'plugins/my-custom-plugin/target/*.jar', fingerprint: true
+            }
+        }
+        
+        stage('Deploy to Server') {
+            when {
+                branch 'main'
+            }
+            steps {
+                script {
+                    sh """
+                        cp plugins/my-custom-plugin/target/${PLUGIN_NAME}-*.jar ${MINECRAFT_SERVER_PLUGINS}/
+                        echo "Plugin deployed to Minecraft server plugins folder"
+                    """
+                }
+            }
+        }
+    }
+    
+    post {
+        success {
+            echo 'Build successful! Plugin is ready.'
+        }
+        failure {
+            echo 'Build failed! Check the logs for errors.'
+        }
+        always {
+            cleanWs()
+        }
+    }
+}

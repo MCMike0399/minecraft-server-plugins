@@ -1,0 +1,35 @@
+name: SkyblockPlugin
+version: ${project.version}
+main: com.example.skyblock.SkyblockPlugin
+api-version: '1.20'
+description: Skyblock plugin with island creation, management, and challenges
+author: MinecraftProject
+
+commands:
+  island:
+    description: Skyblock island management
+    usage: /island <create|home|reset|challenge>
+    aliases: [is, sb]
+    permission: skyblock.island
+  challenges:
+    description: View skyblock challenges
+    usage: /challenges
+    permission: skyblock.challenges
+
+permissions:
+  skyblock.island:
+    description: Allows use of /island command
+    default: true
+  skyblock.challenges:
+    description: Allows use of /challenges command
+    default: true
+  skyblock.admin:
+    description: Skyblock admin permissions
+    default: op
+  skyblock.*:
+    description: All Skyblock permissions
+    default: op
+    children:
+      skyblock.island: true
+      skyblock.challenges: true
+      skyblock.admin: true

@@ -1,0 +1,67 @@
+# ===========================================
+# SkyblockPlugin Configuration
+# ===========================================
+
+# The name of the skyblock void world
+world-name: "skyblock"
+
+# Distance between island centers (in blocks)
+# Higher values = more space between islands
+island-spacing: 500
+
+# Items placed in the starter chest on new islands
+# Must be valid Bukkit Material names
+starter-items:
+  - ICE
+  - LAVA_BUCKET
+  - MELON_SEEDS
+  - SUGAR_CANE
+  - RED_MUSHROOM
+  - BROWN_MUSHROOM
+  - PUMPKIN_SEEDS
+  - CACTUS
+  - BONE_MEAL
+
+# Challenge definitions
+# Each challenge requires collecting items and rewards XP
+challenges:
+  collect-wood:
+    description: "Collect 64 Oak Logs"
+    material: OAK_LOG
+    amount: 64
+    reward: 100
+  collect-cobble:
+    description: "Collect 128 Cobblestone"
+    material: COBBLESTONE
+    amount: 128
+    reward: 150
+  collect-iron:
+    description: "Collect 32 Iron Ingots"
+    material: IRON_INGOT
+    amount: 32
+    reward: 200
+  collect-gold:
+    description: "Collect 16 Gold Ingots"
+    material: GOLD_INGOT
+    amount: 16
+    reward: 250
+  collect-diamond:
+    description: "Collect 8 Diamonds"
+    material: DIAMOND
+    amount: 8
+    reward: 500
+  collect-wheat:
+    description: "Collect 64 Wheat"
+    material: WHEAT
+    amount: 64
+    reward: 100
+  collect-melon:
+    description: "Collect 64 Melon Slices"
+    material: MELON_SLICE
+    amount: 64
+    reward: 100
+  collect-obsidian:
+    description: "Collect 10 Obsidian"
+    material: OBSIDIAN
+    amount: 10
+    reward: 300

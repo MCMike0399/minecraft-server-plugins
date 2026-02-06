@@ -1,0 +1,39 @@
+# Starter Island Definition
+# This file describes the default island layout.
+# The actual island is built programmatically by IslandManager.java,
+# but this file serves as a reference for the design.
+
+name: "Starter Island"
+description: "A small grass platform with an oak tree and starter chest"
+
+# Island dimensions and layout
+platform:
+  material: GRASS_BLOCK
+  size: 5x5
+  base-y: 100
+  layers-below:
+    - material: DIRT
+      depth: 2
+    - material: BEDROCK
+      depth: 1
+      center-only: true
+
+# Tree placed on the island
+tree:
+  type: OAK
+  offset: [-1, 1, -1]  # Relative to island center
+
+# Chest with starter items
+chest:
+  offset: [1, 1, 0]  # Relative to island center
+  items:
+    - ICE
+    - LAVA_BUCKET
+    - MELON_SEEDS
+    - SUGAR_CANE
+    - RED_MUSHROOM
+    - BROWN_MUSHROOM
+    - PUMPKIN_SEEDS
+    - CACTUS
+    - BONE_MEAL
+    - WATER_BUCKET

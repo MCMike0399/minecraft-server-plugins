@@ -1,0 +1,25 @@
+# ===========================================
+# LobbyPlugin Configuration
+# ===========================================
+
+# The name of the lobby world
+lobby-world: "lobby"
+
+# The item players right-click to open the game selector
+# Must be a valid Bukkit Material name
+selector-item: COMPASS
+
+# World configurations for each game mode
+worlds:
+  survival:
+    world: "world"
+    spawn: [0, 64, 0]
+  skyblock:
+    world: "skyblock"
+    # Skyblock world teleports players to their island, no fixed spawn needed
+
+# Customizable messages (supports & color codes)
+messages:
+  welcome: "&aWelcome to the server! &eRight-click the compass to select a game mode."
+  teleported: "&aTeleported to the lobby!"
+  already-in-lobby: "&eYou are already in the lobby!"
