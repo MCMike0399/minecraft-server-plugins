@@ -1,0 +1,27 @@
+name: PizzaSpleefPlugin
+version: ${project.version}
+main: com.example.pizzaspleef.PizzaSpleefPlugin
+api-version: '1.20'
+description: Pizza Spleef minigame - battle on a giant pizza arena with power-up toppings
+author: MinecraftServer
+website: https://github.com/yourusername/minecraft-project
+
+commands:
+  pizzaspleef:
+    description: Pizza Spleef game commands
+    usage: /<command> <join|leave|start|stop|setspawn>
+    aliases: [ps, spleef]
+
+permissions:
+  pizzaspleef.play:
+    description: Allows joining Pizza Spleef games
+    default: true
+  pizzaspleef.admin:
+    description: Allows admin commands (start, stop, setspawn)
+    default: op
+  pizzaspleef.*:
+    description: All Pizza Spleef permissions
+    default: op
+    children:
+      pizzaspleef.play: true
+      pizzaspleef.admin: true

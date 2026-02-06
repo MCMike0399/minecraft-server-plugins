@@ -1,0 +1,96 @@
+# ===========================================
+# Pizza Spleef Plugin Configuration
+# ===========================================
+
+# World name for the Pizza Spleef arena
+world-name: "pizzaspleef"
+
+# Arena settings
+arena:
+  # Center coordinates of the pizza arena
+  center:
+    x: 0
+    y: 100
+    z: 0
+  # Radius of the pizza in blocks
+  radius: 30
+  # Number of pizza slices
+  slices: 8
+  # Y level below which players die (void)
+  void-level: 50
+
+# Game settings
+game:
+  # Minimum players to start
+  min-players: 2
+  # Maximum players allowed
+  max-players: 16
+  # Countdown time in seconds before game starts
+  countdown-seconds: 30
+  # Number of lives per player
+  lives: 3
+  # Time in seconds before blocks regenerate (0 to disable)
+  block-regen-time: 0
+  # Time in seconds for the golden egg to spawn after game starts
+  golden-egg-spawn-time: 60
+  # Time in seconds to win after mining the golden egg
+  golden-egg-win-time: 20
+
+# Topping power-up settings (duration in seconds)
+toppings:
+  olive:
+    material: OBSIDIAN
+    effect: BLINDNESS
+    duration: 10
+    affects-others: true
+  pepperoni:
+    material: REDSTONE_BLOCK
+    effect: SPEED
+    duration: 10
+    amplifier: 1
+  pepper:
+    material: LIME_WOOL
+    effect: JUMP
+    duration: 10
+    amplifier: 2
+  onion:
+    material: WHITE_STAINED_GLASS
+    effect: INVISIBILITY
+    duration: 10
+  sausage:
+    material: OAK_PLANKS
+    gives-item: CREEPER_SPAWN_EGG
+    amount: 3
+  mushroom:
+    material: SOUL_SAND
+    gives-item: SPLASH_POTION
+    potion-type: SLOWNESS
+    amount: 3
+
+# Spawn point for waiting players (set with /pizzaspleef setspawn)
+spawn:
+  x: 0
+  y: 110
+  z: 0
+  yaw: 0
+  pitch: 0
+
+# Messages (supports & color codes)
+messages:
+  prefix: "&6[Pizza Spleef] &r"
+  joined-queue: "&aYou joined the queue! &7(%current%/%max% players)"
+  left-queue: "&cYou left the queue."
+  already-in-queue: "&eYou are already in the queue!"
+  not-in-queue: "&eYou are not in a game!"
+  game-starting: "&aGame starting in &e%seconds% &aseconds!"
+  game-started: "&a&lGO! &rBreak blocks under your opponents!"
+  player-eliminated: "&c%player% &7has been eliminated! &8(%lives% lives remaining)"
+  player-died: "&cYou died! &7You have &e%lives% &7lives remaining."
+  player-out: "&c&lYou're out! &rBetter luck next time."
+  winner: "&6&l%player% &r&awins the game!"
+  golden-egg-spawned: "&e&lThe Golden Egg has spawned in the center!"
+  golden-egg-mined: "&e%player% &7mined the Golden Egg! Survive for &e%seconds%s &7to win!"
+  not-enough-players: "&cNot enough players to start! &7(Need %min%)"
+  game-in-progress: "&cA game is already in progress!"
+  game-stopped: "&cThe game has been stopped by an admin."
+  topping-effect: "&dYou activated: &e%topping%"
