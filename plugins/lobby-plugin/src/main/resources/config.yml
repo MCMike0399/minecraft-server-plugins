@@ -14,6 +14,9 @@ worlds:
   survival:
     world: "world"
     spawn: [0, 64, 0]
+  pizzaspleef:
+    world: "pizzaspleef"
+    spawn: [0, 100, 0]
   skyblock:
     world: "skyblock"
     # Skyblock world teleports players to their island, no fixed spawn needed

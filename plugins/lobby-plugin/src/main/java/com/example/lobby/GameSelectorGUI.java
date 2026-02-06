@@ -56,6 +56,19 @@ public class GameSelectorGUI implements Listener {
                 )
         ));
 
+        // Pizza Spleef mode - slot 13 (center)
+        gui.setItem(13, createItem(
+                Material.PUMPKIN_PIE,
+                ChatColor.GOLD + "" + ChatColor.BOLD + "Pizza Spleef",
+                Arrays.asList(
+                        ChatColor.GRAY + "Battle on a giant pizza!",
+                        ChatColor.GRAY + "Break blocks under opponents",
+                        ChatColor.GRAY + "Collect toppings for power-ups!",
+                        "",
+                        ChatColor.YELLOW + "Click to play!"
+                )
+        ));
+
         // Skyblock mode - slot 15
         gui.setItem(15, createItem(
                 Material.OAK_SAPLING,
@@ -97,6 +110,9 @@ public class GameSelectorGUI implements Listener {
         if (slot == 11) {
             // Survival selected
             teleportToWorld(player, "survival");
+        } else if (slot == 13) {
+            // Pizza Spleef selected
+            teleportToWorld(player, "pizzaspleef");
         } else if (slot == 15) {
             // Skyblock selected
             teleportToWorld(player, "skyblock");

@@ -7,6 +7,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
+import org.bukkit.event.block.Action;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
 import org.bukkit.event.entity.EntityDamageEvent;
@@ -48,8 +49,8 @@ public class LobbyListener implements Listener {
         player.getInventory().clear();
         player.getInventory().setItem(4, createSelectorItem());
 
-        // Set adventure mode in lobby to prevent building
-        player.setGameMode(GameMode.ADVENTURE);
+        // Set creative mode in lobby for flying and exploration
+        player.setGameMode(GameMode.CREATIVE);
 
         // Heal and feed
         player.setHealth(20.0);
@@ -67,6 +68,12 @@ public class LobbyListener implements Listener {
      */
     @EventHandler
     public void onPlayerInteract(PlayerInteractEvent event) {
+        // Only respond to right-click actions
+        Action action = event.getAction();
+        if (action != Action.RIGHT_CLICK_AIR && action != Action.RIGHT_CLICK_BLOCK) {
+            return;
+        }
+
         Player player = event.getPlayer();
         ItemStack item = event.getItem();
 
