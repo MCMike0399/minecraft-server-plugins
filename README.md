@@ -1,28 +1,44 @@
-# Minecraft Plugin Development with Jenkins CI/CD
+# Minecraft Server with Custom Game Modes
 
-This project provides a complete setup for developing Minecraft plugins with automated builds using Jenkins.
+A complete Minecraft server setup with multiple game modes including Survival, Skyblock, and Pizza Spleef, featuring automated builds using Jenkins CI/CD.
 
 ## Project Structure
 
 ```
 minecraft-project/
-├── jenkins/                    # Jenkins CI/CD configuration
-│   ├── docker-compose.yml      # Jenkins Docker setup
-│   ├── Jenkinsfile             # Pipeline definition
-│   └── jenkins-setup.sh        # Setup script
-├── server/                     # Minecraft server configuration
-│   ├── docker-compose.yml      # Minecraft server Docker setup
-│   └── start-server.sh         # Server start script
-├── plugins/                    # Plugin projects
-│   └── my-custom-plugin/       # Example plugin
-│       ├── pom.xml             # Maven configuration
-│       └── src/
-│           ├── main/
-│           │   ├── java/       # Java source code
-│           │   └── resources/  # plugin.yml, config.yml
-│           └── test/           # Unit tests
+├── jenkins/                        # Jenkins CI/CD configuration
+│   ├── docker-compose.yml          # Jenkins Docker setup
+│   ├── Jenkinsfile                 # Pipeline definition
+│   └── jenkins-setup.sh            # Setup script
+├── server/                         # Minecraft server configuration
+│   ├── docker-compose.yml          # Minecraft server Docker setup
+│   └── start-server.sh             # Server start script
+├── plugins/                        # Plugin projects
+│   ├── lobby-plugin/               # Lobby system with game selector
+│   ├── skyblock-plugin/            # Skyblock game mode
+│   └── pizza-spleef-plugin/        # Pizza Spleef minigame
 └── README.md
 ```
+
+## Game Modes
+
+### Lobby
+The spawn point for all players. Use the compass (right-click) to open the game selector GUI and choose a game mode.
+
+### Survival
+Classic Minecraft survival gameplay. Explore, build, and survive!
+
+### Skyblock
+Start on a tiny floating island and expand by completing challenges. Features:
+- Island creation and management
+- Challenge system with rewards
+- Void world generation
+
+### Pizza Spleef
+A fast-paced minigame where players battle on a giant pizza arena:
+- Break blocks under opponents to make them fall
+- Collect special toppings for power-ups (speed, jump boost, invisibility, etc.)
+- Last player standing wins!
 
 ## Quick Start
 
@@ -47,17 +63,29 @@ Get the initial admin password:
 docker exec minecraft-jenkins cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 
-### 3. Build the Plugin
+### 3. Build All Plugins
 
 **Using Maven locally:**
 ```bash
-cd minecraft-project/plugins/my-custom-plugin
+# Build lobby plugin
+cd minecraft-project/plugins/lobby-plugin
+mvn clean package
+
+# Build skyblock plugin
+cd ../skyblock-plugin
+mvn clean package
+
+# Build pizza spleef plugin
+cd ../pizza-spleef-plugin
 mvn clean package
 ```
 
 **Using Docker (no local Maven needed):**
 ```bash
-docker run --rm -v $(pwd)/plugins/my-custom-plugin:/app -w /app maven:3.9-eclipse-temurin-17 mvn clean package
+# Build all plugins
+for plugin in lobby-plugin skyblock-plugin pizza-spleef-plugin; do
+  docker run --rm -v $(pwd)/plugins/$plugin:/app -w /app maven:3.9-eclipse-temurin-17 mvn clean package
+done
 ```
 
 ### 4. Start Minecraft Server
@@ -74,7 +102,7 @@ Connect to your server at `YOUR_EC2_IP:25565`
 
 ### Creating a New Command
 
-Edit `MyCustomPlugin.java` and add to the `onCommand` method:
+Add to your plugin's main class `onCommand` method:
 
 ```java
 if (command.getName().equalsIgnoreCase("yourcommand")) {
@@ -91,7 +119,7 @@ commands:
   yourcommand:
     description: Your command description
     usage: /<command>
-    permission: mycustomplugin.yourcommand
+    permission: yourplugin.yourcommand
 ```
 
 ### Creating Event Listeners
@@ -118,9 +146,9 @@ int value = getConfig().getInt("some-value", 10); // with default
 The included Jenkinsfile provides:
 
 1. **Checkout** - Pulls latest code
-2. **Build** - Compiles the plugin
+2. **Build** - Compiles all plugins
 3. **Test** - Runs unit tests
-4. **Package** - Creates the JAR file
+4. **Package** - Creates the JAR files
 5. **Deploy** - Copies to Minecraft server (on main branch)
 
 ### Setting Up Jenkins Job
@@ -154,14 +182,35 @@ docker exec -i minecraft-server rcon-cli
 docker-compose -f jenkins/docker-compose.yml down
 docker-compose -f server/docker-compose.yml down
 
-# Rebuild plugin and restart server
-cd plugins/my-custom-plugin && mvn clean package
+# Rebuild all plugins and restart server
+for plugin in lobby-plugin skyblock-plugin pizza-spleef-plugin; do
+  cd plugins/$plugin && mvn clean package && cd ../..
+done
 docker restart minecraft-server
 ```
 
-## Spigot API Resources
+## Plugin Commands
+
+### Lobby Plugin
+- `/lobby` (aliases: `/hub`, `/spawn`) - Return to the lobby
+
+### Skyblock Plugin
+- `/island create` - Create a new island
+- `/island home` - Teleport to your island
+- `/island reset` - Reset your island
+- `/island challenge <id>` - Complete a challenge
+- `/challenges` - View all challenges
+
+### Pizza Spleef Plugin
+- `/pizzaspleef join` - Join the game queue
+- `/pizzaspleef leave` - Leave the game/queue
+- `/pizzaspleef start` - Force start game (admin)
+- `/pizzaspleef stop` - Force stop game (admin)
+
+## Resources
 
 - [Spigot API Documentation](https://hub.spigotmc.org/javadocs/spigot/)
+- [Paper API Documentation](https://jd.papermc.io/paper/1.20/)
 - [Bukkit Wiki](https://bukkit.fandom.com/wiki/Main_Page)
 - [SpigotMC Resources](https://www.spigotmc.org/resources/)
 
