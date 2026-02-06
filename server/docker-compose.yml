@@ -14,16 +14,26 @@ services:
       MEMORY: "2G"
       MAX_PLAYERS: 20
       MOTD: "Custom Plugin Development Server"
-      DIFFICULTY: "normal"
+      DIFFICULTY: "peaceful"
       # OPS: "YourMinecraftUsername"  # Uncomment and set your real Minecraft username
       ENABLE_RCON: "true"
       RCON_PASSWORD: "changeme123"
       RCON_PORT: 25575
+      # Configure the main world as the lobby (pacific/ocean flat world)
+      LEVEL: "lobby"
+      LEVEL_TYPE: "flat"
+      # Pacific ocean flat world - deep water with sand bottom
+      GENERATOR_SETTINGS: '{"biome":"ocean","layers":[{"block":"bedrock","height":1},{"block":"deepslate","height":3},{"block":"stone","height":40},{"block":"sand","height":5},{"block":"water","height":20}],"structures":{},"lakes":false,"features":false}'
+      # Spawn protection disabled so lobby plugin can manage it
+      SPAWN_PROTECTION: 0
+      # Force gamemode for the world
+      FORCE_GAMEMODE: "true"
+      MODE: "creative"
     volumes:
       - minecraft_data:/data
-      - ../plugins/my-custom-plugin/target:/plugins/my-custom-plugin:ro
-      - ../plugins/lobby-plugin/target:/plugins/lobby-plugin:ro
-      - ../plugins/skyblock-plugin/target:/plugins/skyblock-plugin:ro
+      - ../plugins/lobby-plugin/target/lobby-plugin-1.0.0-SNAPSHOT.jar:/data/plugins/lobby-plugin.jar:ro
+      - ../plugins/skyblock-plugin/target/skyblock-plugin-1.0.0-SNAPSHOT.jar:/data/plugins/skyblock-plugin.jar:ro
+      - ../plugins/pizza-spleef-plugin/target/pizza-spleef-plugin-1.0.0-SNAPSHOT.jar:/data/plugins/pizza-spleef-plugin.jar:ro
     tty: true
     stdin_open: true
 
